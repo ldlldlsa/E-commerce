@@ -1,0 +1,14 @@
+"use server"
+
+
+
+export default async function relatedCategory(catID: string){
+
+
+  const res= await  fetch(`https://ecommerce.routemisr.com/api/v1/products?category[in]=${catID}`)
+
+const payload = await res.json()
+
+return payload
+
+}
