@@ -124,6 +124,21 @@ export default function Navbar() {
           <ul className='flex flex-col gap-4 mt-4 border-t border-gray-700 pt-4 items-center'>
             {session ? (
               <>
+                    <div className='bg-green-600 size[30px] p-3 rounded-full cursor-pointer'>
+<DropdownMenu >
+  <DropdownMenuTrigger>Settings</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuLabel> <li>Hi <span className='text-purple-800'> {session?.user.name}   </span>  </li> </DropdownMenuLabel>
+    <DropdownMenuLabel> <li> <span className='text-purple-800'> {session?.user.email}   </span>  </li> </DropdownMenuLabel>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem> <Link className=" cursor-pointer hover:text-red-600 " href='/forgotPassword'> <span> Change Password </span>   </Link>  </DropdownMenuItem>
+    <DropdownMenuItem> <Link className=" cursor-pointer hover:text-red-600" href='/updateLoggedUser'> <span> Update Your info </span>   </Link>  </DropdownMenuItem>
+    <DropdownMenuItem> <Link className=" cursor-pointer hover:text-red-600" href='/updateYourPassword'> <span> Update Your Password </span>   </Link>  </DropdownMenuItem>
+   
+  </DropdownMenuContent>
+</DropdownMenu>
+
+                </div>
               
                 <li onClick={logOut}><span className='cursor-pointer hover:text-green-300'>Sign out</span></li>
                 <li>Hi {session?.user.name} </li>

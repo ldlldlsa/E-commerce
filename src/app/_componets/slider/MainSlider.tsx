@@ -13,20 +13,13 @@ import 'swiper/css';
 import { Autoplay } from 'swiper/modules'
 
 
-
-
-
-
-
 export default function MainSlider() {
   return (
     <>
-<div className=' flex w-[80%] mx-auto my-8 '>
 
 
-<div className='w-3/4'>
-
-
+<div className=' hidden md:block w-[80%] mx-auto my-8 md:flex  '>
+<div className='w-3/4 '>
  <Swiper
       spaceBetween={0}
       slidesPerView={1}
@@ -60,13 +53,51 @@ export default function MainSlider() {
 <Image src={img2} alt="ff" className='w-full  object-cover h-[200px] ' />
 <Image src={img3} alt="ff" className='w-full  object-cover h-[200px] ' />
 
+</div>
+
+</div>
+
+
+
+
+<div className=' md:hidden w-[90%] mx-auto my-8 '>
+<div>
+ <Swiper
+      spaceBetween={0}
+      slidesPerView={1}
+      modules={[Autoplay]} 
+     autoplay={{delay: 2000}}
+    >
+      <SwiperSlide>
+        <Image src={img5} alt="ff" className='w-full object-cover h-[400px]   ' />
+      </SwiperSlide>
+      
+      <SwiperSlide>
+        <Image src={img4} alt="ff" className='w-full object-cover h-[400px]  ' />
+      </SwiperSlide>
+      
+      <SwiperSlide>
+        <Image src={img3} alt="ff" className='w-full object-cover h-[400px] ' />
+      </SwiperSlide>
+      
+    
+
+    </Swiper>
+
+
+
+
+</div>
 
 
 </div>
 
 
 
-</div>
+
+
+
+
     </>
   )
 }
